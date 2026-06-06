@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/20" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mailclient.controller.ClientController">
+    <top>
+        <HBox spacing="10">
+            <padding><Insets topRightBottomLeft="10" /></padding>
+            <Label text="Email:" />
+            <TextField fx:id="emailField" promptText="Inserisci il tuo indirizzo" prefWidth="320" />
+            <Button fx:id="loginButton" text="Login" onAction="#onLogin" />
+            <Label fx:id="statusLabel" text="Stato: NON CONNESSO" />
+        </HBox>
+    </top>
+    <center>
+        <SplitPane orientation="HORIZONTAL">
+            <VBox spacing="10" prefWidth="320">
+                <padding><Insets topRightBottomLeft="10" /></padding>
+                <Label text="Inbox" />
+                <ListView fx:id="inboxList" prefHeight="500" />
+                <HBox spacing="6">
+                    <Button text="Elimina" onAction="#onDelete" />
+                    <Button text="Reply" onAction="#onReply" />
+                    <Button text="Reply all" onAction="#onReplyAll" />
+                    <Button text="Forward" onAction="#onForward" />
+                </HBox>
+                <Button text="Nuovo messaggio" onAction="#onCompose" maxWidth="Infinity" />
+            </VBox>
+            <VBox spacing="10">
+                <padding><Insets topRightBottomLeft="10" /></padding>
+                <Label text="Dettagli messaggio" />
+                <GridPane hgap="10" vgap="10">
+                    <Label text="Da:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                    <Label fx:id="fromLabel" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+                    <Label text="A:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                    <Label fx:id="toLabel" GridPane.rowIndex="1" GridPane.columnIndex="1" wrapText="true" />
+                    <Label text="Oggetto:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                    <Label fx:id="subjectLabel" GridPane.rowIndex="2" GridPane.columnIndex="1" wrapText="true" />
+                    <Label text="Data:" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+                    <Label fx:id="dateLabel" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+                </GridPane>
+                <Separator />
+                <TextArea fx:id="bodyArea" editable="false" wrapText="true" prefHeight="420" />
+            </VBox>
+        </SplitPane>
+    </center>
+</BorderPane>
